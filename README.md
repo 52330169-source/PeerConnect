@@ -11,26 +11,27 @@ overlaps, double-booked rooms and over-capacity bookings.
 | `app/` | Flutter app (runs in Chrome; Android project not yet built) |
 | `api/` | PHP REST API |
 | `database/` | `schema.sql`, `seed.sql`, integrity checks |
-| `scripts/` | build the online package, check a deployment |
+| `scripts/` | start the app, reminder task, optional deployment helpers |
 | `docs/` | design notes and guides |
 
 ## Status
 
-Developed for Chrome only, against a local XAMPP server. **Not yet** hosted online, and
-**not** deployed to a physical phone; Android notifications are not completed.
-See [the status and testing report](docs/status.md).
+A local demonstration in **Chrome with XAMPP**, accepted by the instructor.
+It is not hosted online, and the Android project has not been built or tested on
+a phone. See [the status report](docs/status.md).
 
 ## Guides
 
-- [Local setup](docs/local-setup.md) and [email setup](docs/smtp-setup.md)
+- [Start and stop](docs/run.md) and [submission checklist](docs/submission.md)
+- [First-time setup](docs/local-setup.md) and [email setup](docs/smtp-setup.md)
 - [Manual test workflow](docs/testing.md)
 - [Database design](docs/database.md) and [reminders](docs/reminders.md)
-- [GitHub and online hosting](docs/deployment.md)
+- [Online hosting (optional)](docs/deployment.md)
 
-## Run locally
+## Run
 
-    cd app
-    flutter run -d chrome --web-hostname=localhost --web-port=5050 --dart-define-from-file=config/api.web.example.json
+Start Apache and MySQL in XAMPP, then:
 
-    flutter analyze
-    flutter test
+    powershell -ExecutionPolicy Bypass -File scripts\start-app.ps1
+
+Tests, from `app/`: `flutter analyze` and `flutter test`.

@@ -1,7 +1,7 @@
 # Local development with XAMPP
 
-Temporary, for development only. The final API and database must be hosted
-online (see the specification).
+PeerConnect is demonstrated locally on this setup. For everyday use see
+[run.md](run.md).
 
 Tested with XAMPP at `D:\xampp`: Apache 2.4.58, PHP 8.2.12, MariaDB 10.4.32.
 

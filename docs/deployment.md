@@ -1,7 +1,7 @@
 # Publishing: GitHub and online hosting
 
 The source is on GitHub (private repository). Online hosting is prepared but
-**not done**.
+**not done** and not needed for the accepted local demonstration.
 
 ## GitHub
 

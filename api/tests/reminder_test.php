@@ -67,6 +67,10 @@ try {
     $who = $to();
     sort($who);
     check('an allow-list limits who is due', array_column(due_reminders(db(), $slots, ["apitest-{$fixtures['run']}-nobody@example.test"]), 'email') === [] && mask_email('someone+student@gmail.com') === 'so***+student@gmail.com');
+    $db->prepare('DELETE FROM reminder_log WHERE slot_id = ?')->execute([$near]);
+    check('test and example addresses are skipped by the real sender', due_reminders(db(), $slots, [], true) === []
+        && send_reminders(db(), $record, 'Asia/Beirut', $slots, [], true) === ['sent' => 0, 'failed' => 0]);
+    $run();
     check('student and tutor of the near session only', $result === ['sent' => 2, 'failed' => 0] && $who === ['amal', 'tina']);
     check('message has subject, room and time zone', str_contains($outbox[0]['body'], 'Asia/Beirut') && str_contains($outbox[0]['body'], "apitest-{$fixtures['run']}-a") && str_starts_with($outbox[0]['subject'], 'Reminder: '));
     check('never sent twice', $run() === ['sent' => 0, 'failed' => 0]);

@@ -13,13 +13,18 @@ const REMINDER_MINUTES = 60;
 // Everyone who should be reminded now: students with a live booking, and
 // tutors of sessions that have at least one student. Accounts that cannot log
 // in (the seeded demo users) are never emailed.
-function due_reminders(PDO $db, array $onlySlots = [], array $onlyEmails = []): array
+// $realOnly also skips addresses in domains reserved for examples and tests,
+// which can never receive mail.
+function due_reminders(PDO $db, array $onlySlots = [], array $onlyEmails = [], bool $realOnly = false): array
 {
     $due = "s.status = 'open' AND s.start_at > UTC_TIMESTAMP()
         AND s.start_at <= UTC_TIMESTAMP() + INTERVAL " . REMINDER_MINUTES . " MINUTE
         AND u.password_hash <> '!'
         AND NOT EXISTS (SELECT 1 FROM reminder_log l
                         WHERE l.user_id = u.id AND l.slot_id = s.id AND l.channel = 'email')";
+    if ($realOnly) {
+        $due .= " AND u.email NOT REGEXP '[@.](example[.](com|net|org)|test|invalid|example|localhost)$'";
+    }
     if ($onlySlots) {
         $due .= ' AND s.id IN (' . implode(',', array_map('intval', $onlySlots)) . ')';
     }
@@ -92,14 +97,15 @@ function send_reminders(
     callable $send,
     string $timezone,
     array $onlySlots = [],
-    array $onlyEmails = []
+    array $onlyEmails = [],
+    bool $realOnly = false
 ): array
 {
     $result = ['sent' => 0, 'failed' => 0];
     $claim = $db->prepare("INSERT IGNORE INTO reminder_log (user_id, slot_id, channel) VALUES (?, ?, 'email')");
     $release = $db->prepare("DELETE FROM reminder_log WHERE user_id = ? AND slot_id = ? AND channel = 'email'");
 
-    foreach (due_reminders($db, $onlySlots, $onlyEmails) as $reminder) {
+    foreach (due_reminders($db, $onlySlots, $onlyEmails, $realOnly) as $reminder) {
         $key = [$reminder['user_id'], $reminder['slot_id']];
         // Claim first: a second run finds the row and leaves it alone.
         $claim->execute($key);

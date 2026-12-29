@@ -8,7 +8,8 @@ tutor with at least one student, when the session starts within 60 minutes.
 - `reminder_log` has the key (user, session, channel), so nobody is emailed twice.
 - A failed send is removed from the log and tried again on the next run.
 - A cancelled booking is not reminded. Moving a session clears its log rows.
-- Accounts that cannot log in (the seeded demo users) are never emailed.
+- Accounts that cannot log in (the seeded demo users) and example or test
+  addresses are never emailed.
 - A booking made less than an hour ahead is reminded on the next run.
 - If the script is killed between logging and sending, that reminder is lost.
 - Times in the email use `timezone` from `config.php` (default `Asia/Beirut`).
@@ -21,6 +22,13 @@ Try it on XAMPP (from the project folder):
 Add `--only=a@x.com,b@y.com` to email nobody else while testing.
 
 `--dry-run` only counts. `--watch` sends every minute until you press Ctrl+C.
+`--log` also writes the result to `logs/reminders.log`.
+
+## Automatic sending on this computer
+
+`scripts/reminder-task.ps1` creates a Windows task that runs the script every
+5 minutes, so reminders arrive 55 to 60 minutes ahead. Conditions and controls
+are in [run.md](run.md).
 
 On the online host, schedule it every 5 minutes (reminders then arrive 55 to 60
 minutes ahead):
