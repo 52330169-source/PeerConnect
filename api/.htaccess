@@ -1,0 +1,7 @@
+# Used only if the host cannot point the web root at api/public.
+# It blocks direct access to everything outside public/ on Apache.
+Options -Indexes
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule !^public/ - [F,L]
+</IfModule>

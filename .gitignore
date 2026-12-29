@@ -1,0 +1,45 @@
+# Secrets and environment configuration
+config.php
+!api/src/config.php
+app/config/*.json
+!app/config/*.example.json
+.env
+.env.*
+*.pem
+*.key
+*.jks
+*.keystore
+key.properties
+sftp.json
+sftp-config.json
+
+# Database backups and exports may contain real user data
+backups/
+PeerConnectBackups/
+mariadb-data/
+*.dump
+*backup*.sql
+
+# Instructor's course material: do not publish without permission
+csci410_project2_version1*.pdf
+
+# Early screenshots that no longer match the app
+docs/screenshots/
+
+# Build output and tools (app/.gitignore covers the Flutter details)
+build/
+build.original/
+dist/
+.dart_tool/
+*.apk
+*.aab
+*.log
+vendor/
+
+# Editors and operating system
+.idea/
+.vscode/
+.claude/
+*.iml
+.DS_Store
+Thumbs.db
