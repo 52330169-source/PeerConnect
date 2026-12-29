@@ -11,11 +11,16 @@ APK is built.
 |---|---|
 | **Physical-phone deployment and demonstration** | **Not completed.** The specification requires it. |
 | **Android notifications** | **Not completed.** Code and setup exist but were never built or run. |
-| PHP API and MySQL hosted online | Not done; [deployment prepared](deployment.md) |
-| Source on GitHub | Not done; prepared |
-| Automatic reminder schedule | Not set up; the script was run by hand |
+| PHP API and MySQL hosted online | **Not completed**; [deployment prepared](deployment.md) |
+| Automatic reminder schedule | **Not completed**; the script was run by hand |
 
 The Android project is kept unchanged for possible later use.
+
+## Completed
+
+- **Source on GitHub:** `main` pushed to a private repository. The instructor
+  still needs access.
+- **Real email reminders:** both test emails were received.
 
 ## Automated tests
 
@@ -41,7 +46,7 @@ The Android project is kept unchanged for possible later use.
 | Second tutor (room clash, full session seen by another user) | **Not manually tested** (covered by automated tests) |
 | Admin account promotion | Done; only that account changed |
 | Student, Tutor and Admin panels | Passed |
-| Reminder email to two test addresses | Accepted by Gmail, no repeat on a second run; **arrival not confirmed** |
+| Reminder email to two test addresses | Passed: both received; a second run sent nothing |
 
 The reminders were sent by hand 31 minutes before the session.
 

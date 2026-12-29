@@ -1,16 +1,13 @@
 # Publishing: GitHub and online hosting
 
-Prepared, **not done**: nothing has been uploaded anywhere.
+The source is on GitHub (private repository). Online hosting is prepared but
+**not done**.
 
 ## GitHub
 
-`.gitignore` keeps out `config.php`, database dumps, build output and the course
-PDF. Before the first push:
-
-1. Set a private commit address if you do not want yours public (GitHub >
-   Settings > Emails), then `git config user.email <that address>`.
-2. `git add -A`, then `git status` and read the list.
-3. Commit, create an empty repository on GitHub, add it as `origin`, push.
+`main` is pushed. `.gitignore` keeps out `config.php`, database dumps, build
+output and the course PDF. For later changes: `git add -A`, read `git status`,
+commit, `git push`.
 
 ## What the host must provide
 
